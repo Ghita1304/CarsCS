@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../CarsPricePredictionApi/CarsPricePredictionApi.csproj" />
+  <Project Path="CarsCS.csproj" />
+</Solution>

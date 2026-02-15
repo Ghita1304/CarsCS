@@ -1,0 +1,179 @@
+﻿@model CarsCS.Models.PredictViewModel
+@{
+    ViewData["Title"] = "Predict";
+}
+
+<h1>Predict Price</h1>
+
+<form asp-action="Index" method="post" class="mt-3">
+    @Html.AntiForgeryToken()
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <label class="form-label">Manufacturer</label>
+            <select class="form-select" asp-for="Manufacturer">
+                <option value="">-- select --</option>
+                @foreach (var x in Model.Manufacturers)
+                {
+                    <option value="@x">@x</option>
+                }
+            </select>
+            <span asp-validation-for="Manufacturer" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Model</label>
+            <select class="form-select" asp-for="Model">
+                <option value="">-- select --</option>
+                @foreach (var x in Model.Models)
+                {
+                    <option value="@x">@x</option>
+                }
+            </select>
+            <span asp-validation-for="Model" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">ProdYear</label>
+            <input class="form-control" asp-for="ProdYear" />
+            <span asp-validation-for="ProdYear" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">Mileage (km)</label>
+            <input class="form-control" asp-for="Mileage_km" />
+            <span asp-validation-for="Mileage_km" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">EngineVolume</label>
+            <input class="form-control" asp-for="EngineVolume" />
+            <span asp-validation-for="EngineVolume" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">FuelType</label>
+            <select class="form-select" asp-for="FuelType">
+                <option value="">-- select --</option>
+                @foreach (var x in Model.FuelTypes)
+                {
+                    <option value="@x">@x</option>
+                }
+            </select>
+            <span asp-validation-for="FuelType" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Category</label>
+            <select class="form-select" asp-for="Category">
+                <option value="">-- select --</option>
+                @foreach (var x in Model.Categories)
+                {
+                    <option value="@x">@x</option>
+                }
+            </select>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">Levy</label>
+            <input class="form-control" asp-for="Levy" />
+        </div>
+
+        <hr class="mt-4" />
+
+        <div class="col-md-3">
+            <label class="form-label">GearBoxType</label>
+            <select class="form-select" asp-for="GearBoxType">
+                <option value="">-- select --</option>
+                @foreach (var x in Model.GearBoxTypes)
+                {
+                    <option value="@x">@x</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">DriveWheels</label>
+            <select class="form-select" asp-for="DriveWheels">
+                <option value="">-- select --</option>
+                @foreach (var x in Model.DriveWheelsList)
+                {
+                    <option value="@x">@x</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Wheel</label>
+            <select class="form-select" asp-for="Wheel">
+                <option value="">-- select --</option>
+                @foreach (var x in Model.Wheels)
+                {
+                    <option value="@x">@x</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Color</label>
+            <select class="form-select" asp-for="Color">
+                <option value="">-- select --</option>
+                @foreach (var x in Model.Colors)
+                {
+                    <option value="@x">@x</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">LeatherInterior (0/1)</label>
+            <input class="form-control" asp-for="LeatherInterior" />
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">Cylinders</label>
+            <input class="form-control" asp-for="Cylinders" />
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">Doors</label>
+            <input class="form-control" asp-for="Doors" />
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">Airbags</label>
+            <input class="form-control" asp-for="Airbags" />
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">Turbo (0/1)</label>
+            <input class="form-control" asp-for="Turbo" />
+        </div>
+
+        <div class="col-12 mt-3">
+            <button class="btn btn-primary" type="submit">Predict</button>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="col-12 mt-3">
+                <div class="alert alert-danger">@Model.ErrorMessage</div>
+            </div>
+        }
+
+        @if (Model.PredictedPrice.HasValue)
+        {
+            <div class="col-12 mt-3">
+                <div class="alert alert-success">
+                    <strong>Predicted Price:</strong> @Model.PredictedPrice.Value
+                </div>
+            </div>
+        }
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

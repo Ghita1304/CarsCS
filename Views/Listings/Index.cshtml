@@ -1,0 +1,122 @@
+@model IEnumerable<CarsCS.Models.Listing>
+
+@{
+    ViewData["Title"] = "Listings";
+    string sort = ViewBag.Sort ?? "date_desc";
+}
+
+<h1>Listings</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <label class="form-label">Brand</label>
+        <select class="form-select" name="brandId" asp-items="ViewBag.BrandId">
+            <option value="">All</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Model</label>
+        <select class="form-select" name="carModelId" asp-items="ViewBag.CarModelId">
+            <option value="">All</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Fuel</label>
+        <select class="form-select" name="fuel" asp-items="ViewBag.Fuel">
+            <option value="">All</option>
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Seller</label>
+        <select class="form-select" name="sellerId" asp-items="ViewBag.SellerId">
+            <option value="">All</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Year From</label>
+        <input class="form-control" type="number" name="yearFrom" value="@ViewBag.YearFrom" />
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Year To</label>
+        <input class="form-control" type="number" name="yearTo" value="@ViewBag.YearTo" />
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Min Price</label>
+        <input class="form-control" type="number" step="0.01" name="priceMin" value="@ViewBag.PriceMin" />
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Max Price</label>
+        <input class="form-control" type="number" step="0.01" name="priceMax" value="@ViewBag.PriceMax" />
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Sort</label>
+        <select class="form-select" name="sort">
+            <option value="date_desc" selected="@(sort == "date_desc")">Date ↓</option>
+            <option value="date_asc" selected="@(sort == "date_asc")">Date ↑</option>
+
+            <option value="price_desc" selected="@(sort == "price_desc")">Price ↓</option>
+            <option value="price_asc" selected="@(sort == "price_asc")">Price ↑</option>
+
+            <option value="year_desc" selected="@(sort == "year_desc")">Year ↓</option>
+            <option value="year_asc" selected="@(sort == "year_asc")">Year ↑</option>
+
+            <option value="km_desc" selected="@(sort == "km_desc")">Mileage ↓</option>
+            <option value="km_asc" selected="@(sort == "km_asc")">Mileage ↑</option>
+        </select>
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-success me-2" type="submit">Apply</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Reset</a>
+    </div>
+</form>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Year</th>
+            <th>Km</th>
+            <th>Fuel</th>
+            <th>Price</th>
+            <th>Seller</th>
+            <th>Posted</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Car?.CarModel?.Brand?.Name</td>
+                <td>@item.Car?.CarModel?.Name</td>
+                <td>@item.Car?.Year</td>
+                <td>@item.Car?.MileageKm</td>
+                <td>@item.Car?.Fuel</td>
+                <td>@item.Price</td>
+                <td>@item.Seller?.FullName (@item.Seller?.City)</td>
+                <td>@item.PostedDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

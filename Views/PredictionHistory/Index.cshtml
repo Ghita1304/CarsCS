@@ -1,0 +1,57 @@
+﻿@model CarsCS.Models.PredictionHistoryListVm
+@{
+    ViewData["Title"] = "History";
+}
+
+<h1>Prediction History</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input class="form-control" name="search" value="@Model.Search" placeholder="Search (manufacturer/model/category/fuel)" />
+    </div>
+
+    <div class="col-md-4">
+        <select class="form-select" name="sort">
+            <option value="">Date desc</option>
+            <option value="date_asc" selected="@(Model.Sort == "date_asc")">Date asc</option>
+            <option value="price_desc" selected="@(Model.Sort == "price_desc")">Price desc</option>
+            <option value="price_asc" selected="@(Model.Sort == "price_asc")">Price asc</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">Apply</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Manufacturer</th>
+            <th>Model</th>
+            <th>Category</th>
+            <th>Fuel</th>
+            <th>Year</th>
+            <th>Mileage</th>
+            <th>Engine</th>
+            <th>Predicted</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var x in Model.Items)
+        {
+            <tr>
+                <td>@x.CreatedAt.ToLocalTime()</td>
+                <td>@x.Manufacturer</td>
+                <td>@x.Model</td>
+                <td>@x.Category</td>
+                <td>@x.FuelType</td>
+                <td>@x.ProdYear</td>
+                <td>@x.Mileage_km</td>
+                <td>@x.EngineVolume</td>
+                <td><strong>@x.PredictedPrice</strong></td>
+            </tr>
+        }
+    </tbody>
+</table>

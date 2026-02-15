@@ -1,0 +1,745 @@
+﻿{
+  "Scenario": "Regression",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "C:\\Users\\Bridg\\Downloads\\car_price_clean.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "Price",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Levy",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Manufacturer",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Model",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "ProdYear",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Category",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "LeatherInterior",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "FuelType",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Cylinders",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "GearBoxType",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "DriveWheels",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Doors",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Wheel",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Color",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Airbags",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "LevyMissing",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Mileage_km",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Turbo",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "EngineVolume",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "MakeModel",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "String",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeRegression",
+        "Score": -0.54609743125421706,
+        "RuntimeInSeconds": 0.655,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8",
+          "e0": {
+            "OutputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel"
+            ],
+            "InputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume"
+            ],
+            "InputColumnNames": [
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume"
+            ]
+          },
+          "e2": {
+            "InputColumnName": "Manufacturer",
+            "OutputColumnName": "Manufacturer"
+          },
+          "e3": {
+            "InputColumnName": "Model",
+            "OutputColumnName": "Model"
+          },
+          "e4": {
+            "InputColumnName": "Category",
+            "OutputColumnName": "Category"
+          },
+          "e5": {
+            "InputColumnName": "Color",
+            "OutputColumnName": "Color"
+          },
+          "e6": {
+            "InputColumnName": "MakeModel",
+            "OutputColumnName": "MakeModel"
+          },
+          "e7": {
+            "InputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel",
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume",
+              "Manufacturer",
+              "Model",
+              "Category",
+              "Color",
+              "MakeModel"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e8": {
+            "NumberOfLeaves": 18,
+            "MinimumExampleCountPerLeaf": 16,
+            "NumberOfTrees": 4,
+            "MaximumBinCountPerFeature": 168,
+            "FeatureFraction": 0.92680248759296036,
+            "LearningRate": 0.0483772755665424,
+            "LabelColumnName": "Price",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeRegression",
+        "Score": -0.57496289876075668,
+        "RuntimeInSeconds": 0.577,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8",
+          "e0": {
+            "OutputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel"
+            ],
+            "InputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume"
+            ],
+            "InputColumnNames": [
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume"
+            ]
+          },
+          "e2": {
+            "InputColumnName": "Manufacturer",
+            "OutputColumnName": "Manufacturer"
+          },
+          "e3": {
+            "InputColumnName": "Model",
+            "OutputColumnName": "Model"
+          },
+          "e4": {
+            "InputColumnName": "Category",
+            "OutputColumnName": "Category"
+          },
+          "e5": {
+            "InputColumnName": "Color",
+            "OutputColumnName": "Color"
+          },
+          "e6": {
+            "InputColumnName": "MakeModel",
+            "OutputColumnName": "MakeModel"
+          },
+          "e7": {
+            "InputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel",
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume",
+              "Manufacturer",
+              "Model",
+              "Category",
+              "Color",
+              "MakeModel"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e8": {
+            "NumberOfLeaves": 20,
+            "MinimumExampleCountPerLeaf": 22,
+            "NumberOfTrees": 4,
+            "MaximumBinCountPerFeature": 160,
+            "FeatureFraction": 0.99999999,
+            "LearningRate": 0.040269173211660028,
+            "LabelColumnName": "Price",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeRegression",
+        "Score": -0.60207157840203163,
+        "RuntimeInSeconds": 0.637,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8",
+          "e0": {
+            "OutputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel"
+            ],
+            "InputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume"
+            ],
+            "InputColumnNames": [
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume"
+            ]
+          },
+          "e2": {
+            "InputColumnName": "Manufacturer",
+            "OutputColumnName": "Manufacturer"
+          },
+          "e3": {
+            "InputColumnName": "Model",
+            "OutputColumnName": "Model"
+          },
+          "e4": {
+            "InputColumnName": "Category",
+            "OutputColumnName": "Category"
+          },
+          "e5": {
+            "InputColumnName": "Color",
+            "OutputColumnName": "Color"
+          },
+          "e6": {
+            "InputColumnName": "MakeModel",
+            "OutputColumnName": "MakeModel"
+          },
+          "e7": {
+            "InputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel",
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume",
+              "Manufacturer",
+              "Model",
+              "Category",
+              "Color",
+              "MakeModel"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e8": {
+            "NumberOfLeaves": 22,
+            "MinimumExampleCountPerLeaf": 28,
+            "NumberOfTrees": 4,
+            "MaximumBinCountPerFeature": 152,
+            "FeatureFraction": 0.99999999,
+            "LearningRate": 0.0335200007061203,
+            "LabelColumnName": "Price",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeRegression",
+        "Score": -0.60970273131212882,
+        "RuntimeInSeconds": 0.569,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8",
+          "e0": {
+            "OutputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel"
+            ],
+            "InputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume"
+            ],
+            "InputColumnNames": [
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume"
+            ]
+          },
+          "e2": {
+            "InputColumnName": "Manufacturer",
+            "OutputColumnName": "Manufacturer"
+          },
+          "e3": {
+            "InputColumnName": "Model",
+            "OutputColumnName": "Model"
+          },
+          "e4": {
+            "InputColumnName": "Category",
+            "OutputColumnName": "Category"
+          },
+          "e5": {
+            "InputColumnName": "Color",
+            "OutputColumnName": "Color"
+          },
+          "e6": {
+            "InputColumnName": "MakeModel",
+            "OutputColumnName": "MakeModel"
+          },
+          "e7": {
+            "InputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel",
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume",
+              "Manufacturer",
+              "Model",
+              "Category",
+              "Color",
+              "MakeModel"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e8": {
+            "NumberOfLeaves": 7,
+            "MinimumExampleCountPerLeaf": 28,
+            "NumberOfTrees": 5,
+            "MaximumBinCountPerFeature": 221,
+            "FeatureFraction": 0.99999999,
+            "LearningRate": 0.036730760266468744,
+            "LabelColumnName": "Price",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeRegression",
+        "Score": -0.61851341490258882,
+        "RuntimeInSeconds": 0.568,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * e8",
+          "e0": {
+            "OutputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel"
+            ],
+            "InputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel"
+            ]
+          },
+          "e1": {
+            "OutputColumnNames": [
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume"
+            ],
+            "InputColumnNames": [
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume"
+            ]
+          },
+          "e2": {
+            "InputColumnName": "Manufacturer",
+            "OutputColumnName": "Manufacturer"
+          },
+          "e3": {
+            "InputColumnName": "Model",
+            "OutputColumnName": "Model"
+          },
+          "e4": {
+            "InputColumnName": "Category",
+            "OutputColumnName": "Category"
+          },
+          "e5": {
+            "InputColumnName": "Color",
+            "OutputColumnName": "Color"
+          },
+          "e6": {
+            "InputColumnName": "MakeModel",
+            "OutputColumnName": "MakeModel"
+          },
+          "e7": {
+            "InputColumnNames": [
+              "FuelType",
+              "GearBoxType",
+              "DriveWheels",
+              "Wheel",
+              "Levy",
+              "ProdYear",
+              "LeatherInterior",
+              "Cylinders",
+              "Doors",
+              "Airbags",
+              "LevyMissing",
+              "Mileage_km",
+              "Turbo",
+              "EngineVolume",
+              "Manufacturer",
+              "Model",
+              "Category",
+              "Color",
+              "MakeModel"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e8": {
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 34,
+            "NumberOfTrees": 6,
+            "MaximumBinCountPerFeature": 304,
+            "FeatureFraction": 0.98700529700880646,
+            "LearningRate": 0.033503264213086706,
+            "LabelColumnName": "Price",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "OneHotEncoding",
+      "e1": "ReplaceMissingValues",
+      "e2": "FeaturizeText",
+      "e3": "FeaturizeText",
+      "e4": "FeaturizeText",
+      "e5": "FeaturizeText",
+      "e6": "FeaturizeText",
+      "e7": "Concatenate",
+      "e8": "FastTreeRegression",
+      "e9": "FastForestRegression",
+      "e10": "LightGbmRegression",
+      "e11": "LbfgsPoissonRegressionRegression",
+      "e12": "SdcaRegression"
+    },
+    "Schema": "e0 * e1 * e2 * e3 * e4 * e5 * e6 * e7 * (e8 + e9 + e10 + e11 + e12)",
+    "MetricName": "RSquared",
+    "ModelFilePath": "C:\\Users\\Bridg\\source\\repos\\CarsCS\\MLModel.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "RegressionTrainingOption",
+    "TrainingTime": 600,
+    "LabelColumn": "Price",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "TrainValidateSplitValidationOption",
+      "SplitRatio": 0.2
+    }
+  }
+}
